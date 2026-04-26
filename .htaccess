@@ -1,0 +1,24 @@
+# DevTrack Pro PHP — Apache Config
+
+Options -Indexes
+
+# Security headers
+
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+</IfModule>
+
+# PHP error handling (dev — change to Off in production)
+
+php_flag display_errors On
+php_value error_reporting E_ALL
+
+# Prevent direct access to config files
+
+<FilesMatch "\.(php)$">
+<If "%{REQUEST_URI} =~ m#/config/#">
+Require all denied
+</If>
+</FilesMatch>
